@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aman Kumar | Software Engineer &amp; Competitive Programmer</title>
+  <meta name="description" content="Aman Kumar, B.Tech CST student and competitive programmer. A western-themed journey through his story, skills, projects and achievements.">
+  <meta name="theme-color" content="#1a110b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts: Rye (signage), Cinzel (titles), Special Elite (typewriter), Cormorant Garamond (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="is-loading">
+  <a class="skip-link" href="#story">Skip to content</a>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__map" aria-hidden="true">
+      <span class="loader__map-half loader__map-half--left"></span>
+      <span class="loader__map-half loader__map-half--right"></span>
+    </div>
+    <div class="loader__scene" aria-hidden="true">
+      <div class="campfire"><i class="campfire__log"></i><i class="campfire__log"></i><i class="campfire__flame"></i><i class="campfire__flame campfire__flame--small"></i></div>
+      <div class="hoofprints"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cylinder"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="loader__badge" viewBox="0 0 100 100"><polygon points="50,4 61,34 94,34 67,54 77,86 50,66 23,86 33,54 6,34 39,34" fill="currentColor"/><circle cx="50" cy="50" r="9" fill="#1a110b"/></svg>
+    </div>
+    <p class="loader__text">Saddling up the horses&hellip; <span id="loader-percent">0</span>%</p>
+    <div class="leather-bar" aria-hidden="true"><span id="loader-bar" class="leather-bar__fill"></span></div>
+  </div>
+
+  <!-- ============ AMBIENT LAYERS (drawn by JS) ============ -->
+  <canvas id="ambient" class="ambient" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fog fog--one" aria-hidden="true"></div>
+  <div class="fog fog--two" aria-hidden="true"></div>
+  <div id="cursor" class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+  <!-- ============ NAVIGATION (old map) ============ -->
+  <header class="map-nav" id="nav">
+    <a class="map-nav__brand" href="#home" aria-label="Aman Kumar, back to the gate">A.K.</a>
+    <button class="map-nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+      <span class="visually-hidden">Open the map</span><i></i><i></i><i></i>
+    </button>
+    <nav aria-label="Main">
+      <ul class="map-nav__list" id="nav-list">
+        <li><a href="#home" data-spot="Gate">Home</a></li>
+        <li><a href="#story" data-spot="Camp">My Story</a></li>
+        <li><a href="#satchel" data-spot="Trail">The Satchel</a></li>
+        <li><a href="#missions" data-spot="Town">Completed Missions</a></li>
+        <li><a href="#legend" data-spot="Sheriff">Legend of the West</a></li>
+        <li><a href="#profiles" data-spot="Board">Coding Profiles</a></li>
+        <li><a href="#resume" data-spot="Depot">Resume</a></li>
+        <li><a href="#contact" data-spot="Telegraph">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="audio-toggle" id="audio-toggle" aria-pressed="false" aria-label="Toggle ambient sound">
+      <span class="audio-toggle__icon" aria-hidden="true"></span><span class="visually-hidden">Ambient sound</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. ARRIVAL: THE OLD WOODEN GATE ============ -->
+    <section id="home" class="scene scene--gate" data-scene="Arrival" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <div class="sun-rays"></div><div class="sun"></div><div class="moon"></div>
+        <div class="cloud cloud--a"></div><div class="cloud cloud--b"></div><div class="cloud cloud--c"></div>
+      </div>
+      <div class="mountains" aria-hidden="true">
+        <div class="mountain-layer mountain-layer--far" data-depth="0.15"></div>
+        <div class="mountain-layer mountain-layer--mid" data-depth="0.3"></div>
+        <div class="mountain-layer mountain-layer--near" data-depth="0.5"></div>
+        <div class="treeline" data-depth="0.7"></div>
+      </div>
+      <div class="oak oak--left" aria-hidden="true" data-depth="0.25"></div>
+      <div class="oak oak--right" aria-hidden="true" data-depth="0.25"></div>
+      <div class="estate" aria-hidden="true">
+        <span class="estate__chimney"></span><span class="estate__roof"></span>
+        <span class="estate__body"></span><span class="estate__win"></span><span class="estate__porch"></span>
+      </div>
+      <div class="lane" aria-hidden="true">
+        <span class="rider" style="--x:6%;--s:1.25"></span><span class="rider" style="--x:17%;--s:1.1"></span>
+        <span class="rider" style="--x:30%;--s:1"></span><span class="rider" style="--x:44%;--s:1.05"></span>
+        <span class="rider" style="--x:56%;--s:1.3"></span><span class="rider" style="--x:70%;--s:1.1"></span>
+        <span class="rider" style="--x:86%;--s:1.2"></span>
+      </div>
+
+      <div class="sign">
+        <span class="sign__chain sign__chain--left" aria-hidden="true"></span>
+        <span class="sign__chain sign__chain--right" aria-hidden="true"></span>
+        <div class="sign__board">
+          <h1 id="hero-title" class="sign__name">Aman Kumar</h1>
+          <ul class="sign__roles">
+            <li>Software Engineer</li>
+            <li>Competitive Programmer</li>
+            <li>Problem Solver</li>
+          </ul>
+        </div>
+      </div>
+      <button class="wood-btn" id="begin-btn" type="button">Begin The Journey</button>
+      <p class="scroll-hint">Ride on down the road</p>
+    </section>
+
+    <!-- ============ 2. MOUNTAIN ROAD (transition) ============ -->
+    <section class="scene scene--road" data-scene="The Mountain Road" aria-label="Mountain road">
+      <div class="road-quote reveal" data-reveal="fog">
+        <p>Every trail starts somewhere. Mine started with a Computer Science degree and a stubborn streak.</p>
+      </div>
+      <div class="road" aria-hidden="true"><span class="road__line"></span><span class="wagon"></span></div>
+    </section>
+
+    <!-- ============ 3. CAMP + ARTHUR'S JOURNAL: MY STORY ============ -->
+    <section id="story" class="scene scene--camp" data-scene="Camp" aria-labelledby="story-title">
+      <div class="journal reveal" data-reveal="paper">
+        <div class="journal__page journal__page--left">
+          <h2 id="story-title" class="title-scrawl">My Story</h2>
+          <p class="typewriter" data-typewriter>
+            Computer Science student seeking an internship or job to apply software development skills and gain practical experience. Eager to contribute to a dynamic and innovative team.
+          </p>
+          <p class="handnote" aria-hidden="true">Never quit a problem until it&rsquo;s solved.</p>
+          <span class="stain stain--coffee" aria-hidden="true"></span>
+          <span class="burn burn--one" aria-hidden="true"></span>
+        </div>
+
+        <div class="journal__page journal__page--right">
+          <h3 class="journal__heading">The road so far</h3>
+          <table class="ledger">
+            <caption class="visually-hidden">Academic record</caption>
+            <thead>
+              <tr><th scope="col">Chapter</th><th scope="col">Where</th><th scope="col">Year</th><th scope="col">Score</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">B.Tech (CST)</th>
+                <td>Narula Institute of Technology, MAKAUT</td>
+                <td>2027</td>
+                <td>8.28 CGPA</td>
+              </tr>
+              <tr>
+                <th scope="row">CBSE (XII)</th>
+                <td>GRSS Vidya Mandir, Bhagalpur</td>
+                <td>2022</td>
+                <td>70.60%</td>
+              </tr>
+              <tr>
+                <th scope="row">CBSE (X)</th>
+                <td>GRSS Vidya Mandir, Bhagalpur</td>
+                <td>2020</td>
+                <td>83.33%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="journal__aside">Hostel representative. Organised and hosted events across college and hostel, which is where the leadership came from.</p>
+          <span class="tape tape--one" aria-hidden="true"></span>
+          <span class="stain stain--ring" aria-hidden="true"></span>
+        </div>
+        <div class="camp-props" aria-hidden="true"><span class="tent"></span><span class="bedroll"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. THE SATCHEL: SKILLS ============ -->
+    <section id="satchel" class="scene scene--satchel" data-scene="The Trail" aria-labelledby="satchel-title">
+      <div class="satchel-header reveal" data-reveal="lantern">
+        <h2 id="satchel-title" class="title-burnt">The Satchel</h2>
+        <p>Everything I carry on the trail. Hover or focus an item to see what it&rsquo;s for.</p>
+      </div>
+
+      <div class="satchel">
+        <div class="satchel__flap" aria-hidden="true"></div>
+
+        <div class="pocket pocket--lang reveal" data-reveal="lantern">
+          <h3 class="pocket__label">Weapons</h3>
+          <ul class="items">
+            <li><button class="item" type="button" data-glyph="C++"><span class="item__name">C++</span><span class="item__desc" role="tooltip">My main sidearm for competitive programming. Fast, precise, no wasted motion.</span></button></li>
+            <li><button class="item" type="button" data-glyph="JS"><span class="item__name">JavaScript</span><span class="item__desc" role="tooltip">Brings the pages to life. Every animation in this world is hand-written with it.</span></button></li>
+            <li><button class="item" type="button" data-glyph="SQL"><span class="item__name">SQL</span><span class="item__desc" role="tooltip">For questioning the data ledger and getting straight answers.</span></button></li>
+            <li><button class="item" type="button" data-glyph="&lt;/&gt;"><span class="item__name">HTML</span><span class="item__desc" role="tooltip">The timber frame. Every structure starts as good, honest markup.</span></button></li>
+            <li><button class="item" type="button" data-glyph="{ }"><span class="item__name">CSS</span><span class="item__desc" role="tooltip">Paint, polish and layout. Makes the frame worth looking at.</span></button></li>
+            <li><button class="item" type="button" data-glyph="Re"><span class="item__name">React.js</span><span class="item__desc" role="tooltip">A trusty toolkit for building interfaces out of reusable parts.</span></button></li>
+          </ul>
+        </div>
+
+        <div class="pocket pocket--tools reveal" data-reveal="lantern">
+          <h3 class="pocket__label">Tools of the trade</h3>
+          <ul class="items items--small">
+            <li><button class="item" type="button" data-glyph="Git"><span class="item__name">Git</span><span class="item__desc" role="tooltip">A logbook of every change, so no step on the trail is ever lost.</span></button></li>
+            <li><button class="item" type="button" data-glyph="GH"><span class="item__name">GitHub</span><span class="item__desc" role="tooltip">Where the code is kept and shared with other travellers.</span></button></li>
+            <li><button class="item" type="button" data-glyph="VS"><span class="item__name">VS Code</span><span class="item__desc" role="tooltip">My workbench, well worn and set up just right.</span></button></li>
+            <li><button class="item" type="button" data-glyph="Rn"><span class="item__name">Render</span><span class="item__desc" role="tooltip">Hosts the back-end services that keep projects running.</span></button></li>
+            <li><button class="item" type="button" data-glyph="Vc"><span class="item__name">Vercel</span><span class="item__desc" role="tooltip">Ships front-end projects live with one push.</span></button></li>
+          </ul>
+        </div>
+
+        <div class="pocket pocket--lore reveal" data-reveal="lantern">
+          <h3 class="pocket__label">Old scrolls</h3>
+          <ul class="items items--small">
+            <li><button class="item" type="button" data-glyph="DB"><span class="item__name">DBMS</span><span class="item__desc" role="tooltip">How data is modelled, stored and queried without losing any of it.</span></button></li>
+            <li><button class="item" type="button" data-glyph="OS"><span class="item__name">Operating Systems</span><span class="item__desc" role="tooltip">Processes, memory and scheduling: what happens under the hood.</span></button></li>
+            <li><button class="item" type="button" data-glyph="CN"><span class="item__name">Computer Networks</span><span class="item__desc" role="tooltip">How messages travel between machines, like riders on a long trail.</span></button></li>
+            <li><button class="item" type="button" data-glyph="OO"><span class="item__name">OOP</span><span class="item__desc" role="tooltip">Organising code into objects that can be understood and reused.</span></button></li>
+          </ul>
+        </div>
+
+        <div class="pocket pocket--soft reveal" data-reveal="lantern">
+          <h3 class="pocket__label">Trail habits</h3>
+          <ul class="habits">
+            <li>Problem-solving</li><li>Leadership</li><li>Team Management</li><li>Creativity</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. THE TOWN: COMPLETED MISSIONS ============ -->
+    <section id="missions" class="scene scene--town" data-scene="The Town" aria-labelledby="missions-title">
+      <div class="town-front" aria-hidden="true"><span class="storefront storefront--a"></span><span class="storefront storefront--b"></span></div>
+      <h2 id="missions-title" class="title-rye">Completed Missions</h2>
+
+      <div class="posters">
+        <article class="poster poster--one reveal" data-reveal="paper">
+          <span class="nail" aria-hidden="true"></span>
+          <p class="poster__status">Mission accomplished</p>
+          <h3 class="poster__name">Yojna &ndash; Setu</h3>
+          <p class="poster__sub">Government schemes platform</p>
+          <ul class="poster__body">
+            <li>A multilingual platform where people discover government internships, scholarships and welfare schemes in one friendly place.</li>
+            <li>A personalised recommender suggests internships based on a user&rsquo;s interests, education and eligibility.</li>
+            <li>Responsive interface with advanced search, category filtering and easy navigation.</li>
+          </ul>
+          <p class="poster__stack"><span class="stamp">Tech</span> React.js, JavaScript, HTML, CSS, Render, Vercel</p>
+          <p class="poster__links">
+            <a class="ink-link" href="#" data-project="yojna-setu" data-type="live" target="_blank" rel="noopener">Live Demo</a>
+            <a class="ink-link" href="#" data-project="yojna-setu" data-type="github" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </article>
+
+        <article class="poster poster--two reveal" data-reveal="paper">
+          <span class="nail" aria-hidden="true"></span>
+          <p class="poster__status">Mission accomplished</p>
+          <h3 class="poster__name">HotShotz</h3>
+          <p class="poster__sub">College creative content sharing platform</p>
+          <ul class="poster__body">
+            <li>A responsive frontend where students showcase photos, artwork, poetry and other creative work.</li>
+            <li>Mobile-friendly layouts with category-wise browsing.</li>
+            <li>Deployed on Netlify for fast loading and easy access.</li>
+          </ul>
+          <p class="poster__stack"><span class="stamp">Tech</span> HTML, CSS, JavaScript, Netlify</p>
+          <p class="poster__links">
+            <a class="ink-link" href="#" data-project="hotshotz" data-type="live" target="_blank" rel="noopener">Live Demo</a>
+            <a class="ink-link" href="#" data-project="hotshotz" data-type="github" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 6. SHERIFF'S OFFICE: LEGEND OF THE WEST ============ -->
+    <section id="legend" class="scene scene--sheriff" data-scene="Sheriff&rsquo;s Office" aria-labelledby="legend-title">
+      <h2 id="legend-title" class="title-rye">Legend of the West</h2>
+      <div class="wall">
+        <article class="wanted reveal" data-reveal="paper">
+          <p class="wanted__top">Wanted</p>
+          <p class="wanted__big">300+</p>
+          <p class="wanted__text">Problems solved across Codeforces, LeetCode and other coding platforms.</p>
+          <p class="wanted__reward">Reward: sharper instincts</p>
+        </article>
+
+        <article class="badge-card reveal" data-reveal="lantern">
+          <svg class="badge-card__star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,34 94,34 67,54 77,86 50,66 23,86 33,54 6,34 39,34" fill="currentColor"/></svg>
+          <p class="badge-card__num">1613</p>
+          <p class="badge-card__text">Codeforces rating, with a peak of 1760.</p>
+        </article>
+
+        <article class="certificate reveal" data-reveal="paper">
+          <p class="certificate__seal" aria-hidden="true"></p>
+          <h3>Certified Web Developer</h3>
+          <p>Awarded by Udemy for completing full web development training.</p>
+        </article>
+
+        <article class="medal reveal" data-reveal="lantern">
+          <span class="medal__ribbon" aria-hidden="true"></span>
+          <h3>Smart India Hackathon</h3>
+          <p>Took part in the national hackathon and in several college coding contests.</p>
+        </article>
+
+        <article class="medal medal--small reveal" data-reveal="lantern">
+          <span class="medal__ribbon" aria-hidden="true"></span>
+          <h3>Hostel Representative</h3>
+          <p>Led and hosted multiple events in college and hostel.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 7. TRAIN STATION / WANTED BOARD: CODING PROFILES ============ -->
+    <section id="profiles" class="scene scene--board" data-scene="The Notice Board" aria-labelledby="profiles-title">
+      <div class="station-roof" aria-hidden="true"></div>
+      <h2 id="profiles-title" class="title-burnt">Coding Profiles</h2>
+      <p class="board-intro">Pinned to the station board. Come find me on these trails.</p>
+      <ul class="board">
+        <li><a class="pin-card pin-card--github" href="#" data-profile="github" target="_blank" rel="noopener"><span class="pin" aria-hidden="true"></span><span class="pin-card__name">GitHub</span><span class="pin-card__note">Code and projects</span></a></li>
+        <li><a class="pin-card pin-card--leetcode" href="#" data-profile="leetcode" target="_blank" rel="noopener"><span class="pin" aria-hidden="true"></span><span class="pin-card__name">LeetCode</span><span class="pin-card__note">Daily practice</span></a></li>
+        <li><a class="pin-card pin-card--codeforces" href="#" data-profile="codeforces" target="_blank" rel="noopener"><span class="pin" aria-hidden="true"></span><span class="pin-card__name">Codeforces</span><span class="pin-card__note">Rated 1613, peak 1760</span></a></li>
+        <li><a class="pin-card pin-card--linkedin" href="#" data-profile="linkedin" target="_blank" rel="noopener"><span class="pin" aria-hidden="true"></span><span class="pin-card__name">LinkedIn</span><span class="pin-card__note">Get in touch</span></a></li>
+      </ul>
+      <div class="train" aria-hidden="true"><span class="train__engine"></span><span class="train__car"></span><span class="train__car"></span><i class="train__smoke"></i></div>
+    </section>
+
+    <!-- ============ 8. MOUNTAIN PEAK: RESUME ============ -->
+    <section id="resume" class="scene scene--peak" data-scene="Mountain Peak" aria-labelledby="resume-title">
+      <div class="file reveal" data-reveal="paper">
+        <span class="file__tab" aria-hidden="true">Case File</span>
+        <p class="stamp-red" aria-hidden="true">Confidential</p>
+        <h2 id="resume-title" class="file__title">Subject File: Aman Kumar</h2>
+        <dl class="file__data">
+          <dt>Status</dt><dd>Open to internships and full-time roles</dd>
+          <dt>Field</dt><dd>B.Tech, Computer Science &amp; Technology, 2027</dd>
+          <dt>Known for</dt><dd>C++, JavaScript, SQL, React.js</dd>
+          <dt>Record</dt><dd>1613 on Codeforces (peak 1760), 300+ problems solved</dd>
+        </dl>
+        <a class="wood-btn wood-btn--small" href="assets/Aman_Kumar_Resume.pdf" download>Download Resume</a>
+        <span class="paperclip" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- ============ 9. TELEGRAPH OFFICE: CONTACT ============ -->
+    <section id="contact" class="scene scene--telegraph" data-scene="Telegraph Office" aria-labelledby="contact-title">
+      <div class="telegraph-desk" aria-hidden="true"><span class="key"></span><span class="wire"></span></div>
+      <div class="telegram reveal" data-reveal="paper">
+        <p class="telegram__head">Western Union Telegraph &middot; Frontier Line</p>
+        <h2 id="contact-title" class="telegram__title">Send a Telegram</h2>
+        <p class="telegram__direct">
+          <a href="mailto:amankumar40305@gmail.com">amankumar40305@gmail.com</a>
+          <a href="tel:+917366861778">+91 73668 61778</a>
+        </p>
+        <form id="telegram-form" class="telegram__form" action="#" method="post" novalidate>
+          <label for="tg-name">Your name</label>
+          <input id="tg-name" name="name" type="text" autocomplete="name" required>
+          <label for="tg-email">Where should I reply?</label>
+          <input id="tg-email" name="email" type="email" autocomplete="email" required>
+          <label for="tg-message">Your message</label>
+          <textarea id="tg-message" name="message" rows="5" required></textarea>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="wood-btn wood-btn--small" type="submit">Send Telegram</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. FOOTER: CAMPFIRE ENDING ============ -->
+  <footer class="ending" id="ending">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="ending__scene" aria-hidden="true">
+      <div class="smoke"><i></i><i></i><i></i></div>
+      <div class="campfire campfire--big"><i class="campfire__log"></i><i class="campfire__log"></i><i class="campfire__flame"></i><i class="campfire__flame campfire__flame--small"></i></div>
+      <div class="sparks"></div>
+    </div>
+    <blockquote class="ending__quote">The frontier never ends.</blockquote>
+    <p class="ending__credit">&copy; <span id="year">2026</span> Aman Kumar. Built by hand, one plank at a time.</p>
+    <a class="ending__top" href="#home">Ride back to the gate</a>
+  </footer>
+
+  <noscript><p class="noscript">This world runs on JavaScript. Enable it to enter the frontier.</p></noscript>
+</body>
+</html>
