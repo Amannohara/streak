@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For You  bhopuuu ❤</title>
+  <meta name="theme-color" content="#1a0b1f">
+
+  <!--
+    OPTIONAL FONTS (needs internet). The site already works offline with system
+    fonts. Uncomment the line below for the exact intended look:
+    Cormorant Garamond (display) + Caveat (handwriting).
+  -->
+  <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap"> -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-loading">
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" role="status" aria-live="polite">
+    <svg class="loader-heart" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <p class="loader-text">Getting our memories ready…</p>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+  </div>
+
+  <!-- ============ ATMOSPHERE (backgrounds) ============ -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="grad"></div>
+    <div class="orb orb-a" style="--d: 34"></div>
+    <div class="orb orb-b" style="--d: -26"></div>
+    <div class="orb orb-c" style="--d: 18"></div>
+    <div class="leak leak-a"></div>
+    <div class="leak leak-b"></div>
+    <div class="vignette"></div>
+  </div>
+  <div id="bloomWash" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ HUD: progress + music ============ -->
+  <div class="hud">
+    <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+    <button id="musicBtn" class="music" type="button" aria-label="Mute music" aria-pressed="false">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13 .6L18.4 13 20 14.6 17.6 12 20 9.4 18.4 8 16 10.4z"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ SCENES ============ -->
+  <main id="stage">
+
+    <!-- 1. Gate: gift card (also gives us the first click, so music can start) -->
+    <section class="scene" id="scene-gate" aria-label="Welcome">
+      <div class="glass gate-card parallax">
+        <div class="gift" aria-hidden="true"><i class="box"></i><i class="lid"></i><i class="ribbon"></i></div>
+        <p class="gate-lead">A little surprise for</p>
+        <h1 class="gate-name" data-bind="Bhopuuuu"></h1>
+        <p class="gate-note" id="gateNote"></p>
+        <button class="btn btn-gold" id="openBtn" type="button">Open your gift</button>
+      </div>
+    </section>
+
+    <!-- 2. Bloom: a heart tree grows on a pale pink morning -->
+    <section class="scene" id="scene-bloom" aria-label="Our love in bloom">
+      <canvas id="treeCanvas" aria-hidden="true"></canvas>
+      <p class="bloom-text" id="bloomText"></p>
+    </section>
+
+    <!-- 3. Words: heartbeat + typing -->
+    <section class="scene" id="scene-words" aria-label="A few words">
+      <svg class="heartbeat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <p class="typed"><span id="typedLine"></span><span class="caret" aria-hidden="true"></span></p>
+    </section>
+
+    <!-- 4. Balloons: pop to reveal reasons -->
+    <section class="scene" id="scene-balloons" aria-label="Reasons I love you">
+      <h2 class="scene-title">Pop the balloons</h2>
+      <p class="scene-sub" id="balloonSub"></p>
+      <div class="balloon-field" id="balloonField"></div>
+      <ul class="reasons" id="reasonList"></ul>
+      <button class="btn btn-ghost hidden" id="balloonNext" type="button">Show me more</button>
+    </section>
+
+    <!-- 5. Memory lane: auto-playing polaroids with Ken Burns -->
+    <section class="scene" id="scene-memories" aria-label="Memory lane">
+      <div class="mem-bg" aria-hidden="true"><div class="mem-bg-layer"></div><div class="mem-bg-layer"></div></div>
+      <h2 class="scene-title">A walk down memory lane</h2>
+      <div class="polaroids parallax" id="polaroids"></div>
+      <div class="mem-meta">
+        <span id="memCount"></span>
+        <div class="mem-progress" aria-hidden="true"><i id="memFill"></i></div>
+      </div>
+      <div class="mem-controls">
+        <button type="button" id="memPrev" aria-label="Previous photo">‹</button>
+        <button type="button" id="memPause" aria-label="Pause slideshow">❚❚</button>
+        <button type="button" id="memNext" aria-label="Next photo">›</button>
+        <button type="button" id="memSkip" class="skip">Skip ahead</button>
+      </div>
+    </section>
+
+    <!-- 6. Timeline + quote cards (scrolls) -->
+    <section class="scene" id="scene-timeline" aria-label="Our story">
+      <div class="timeline-scroll" id="timelineScroll">
+        <h2 class="scene-title">Our story so far</h2>
+        <p class="scene-sub">Scroll gently</p>
+        <div class="timeline" id="timeline">
+          <span class="tl-line" aria-hidden="true"><i id="tlFill"></i></span>
+        </div>
+        <div class="timeline-end">
+          <button class="btn btn-gold" id="timelineNext" type="button">One last thing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Envelope + handwritten letter -->
+    <section class="scene" id="scene-envelope" aria-label="A letter for you">
+      <h2 class="scene-title">One last thing, <span data-bind="herName"></span>…</h2>
+      <button class="envelope parallax" id="envelope" type="button" aria-label="Open the letter">
+        <span class="env-back"></span>
+        <span class="env-letter"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">❤</span>
+      </button>
+      <p class="scene-sub" id="envHint">Tap to open</p>
+
+      <div class="letter" id="letter" aria-live="polite">
+        <div class="paper" id="paper">
+          <p class="letter-text" id="letterText"></p>
+          <button class="btn btn-gold hidden" id="letterNext" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Finale -->
+    <section class="scene" id="scene-finale" aria-label="Finale">
+      <h1 class="finale-title parallax" id="finaleTitle" aria-label="I love you bhopuu"></h1>
+      <p class="finale-sub" id="finaleSub">Forever &amp; Always</p>
+      <p class="finale-sign" id="finaleSign"></p>
+      <button class="btn btn-ghost hidden" id="replayBtn" type="button">Watch again</button>
+    </section>
+
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
