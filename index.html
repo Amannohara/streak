@@ -2,14 +2,597 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Digital Clock</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Kumar — Full Stack Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="clock-container">
-    <div id="clock">00:00:00</div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Page Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">AK</div>
+      <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+      <div class="loader-text" id="loaderText">Initializing...</div>
+    </div>
   </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="mailto:amankumar40305@gmail.com" class="btn-nav magnetic">Hire Me</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#achievements" class="mob-link">Achievements</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#education" class="mob-link">Education</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal-fade">
+        <span class="dot-pulse"></span>
+        <span>Available for opportunities</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="glitch-wrap">
+          <span class="glitch-text" data-text="Aman Kumar">Aman Kumar</span>
+        </span>
+      </h1>
+      <div class="hero-role">
+        <span class="role-prefix">I&apos;m a </span>
+        <span class="typing-text" id="typingText"></span>
+        <span class="typing-cursor">|</span>
+      </div>
+      <p class="hero-desc reveal-fade">
+        Building scalable web apps &amp; crushing competitive programming challenges from Kolkata, India.
+      </p>
+      <div class="hero-cta reveal-fade">
+        <a href="#projects" class="btn-primary magnetic">
+          <span>View Projects</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#contact" class="btn-secondary magnetic">Contact Me</a>
+      </div>
+      <div class="hero-stats reveal-fade">
+        <div class="stat">
+          <span class="stat-num" data-target="500">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Problems Solved</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="1900">0</span>
+          <span class="stat-label">CF Rating</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="8">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">CGPA</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>01 / About</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-visual reveal-left">
+          <div class="avatar-frame">
+            <div class="avatar-initials">AK</div>
+            <div class="avatar-ring ring-1"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-ring ring-3"></div>
+            <div class="avatar-badge">
+              <span>Expert</span>
+            </div>
+          </div>
+          <div class="about-location-card glass-card">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>Kolkata, India</span>
+          </div>
+        </div>
+        <div class="about-text reveal-right">
+          <h2 class="section-title">Crafting Digital <span class="gradient-text">Experiences</span></h2>
+          <p class="about-bio">
+            I'm a passionate Full Stack Developer and Competitive Programmer with a sharp eye for clean code and elegant architectures. My journey spans from solving algorithmic puzzles on Codeforces to building real-world platforms that solve genuine problems.
+          </p>
+          <p class="about-bio">
+            With strong fundamentals in DSA, core CS subjects, and modern web technologies, I bridge the gap between theoretical computer science and practical software engineering. Currently pursuing B.Tech in CSE at Narula Institute of Technology with a CGPA of 8+.
+          </p>
+          <div class="about-tags">
+            <span class="tag">DSA Enthusiast</span>
+            <span class="tag">Open Source</span>
+            <span class="tag">Problem Solver</span>
+            <span class="tag">ML Explorer</span>
+            <span class="tag">System Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>02 / Skills</span>
+      </div>
+      <h2 class="section-title centered reveal-up">Technical <span class="gradient-text">Arsenal</span></h2>
+      <div class="skills-grid">
+
+        <div class="skill-category glass-card reveal-up" data-delay="0">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Programming</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>C++</span><span>92%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill neon-blue" data-w="92"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>JavaScript</span><span>88%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill neon-purple" data-w="88"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Java</span><span>80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill neon-blue" data-w="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Python</span><span>78%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill neon-purple" data-w="78"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card reveal-up" data-delay="100">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Frontend</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="pill pill-blue">React.js</span>
+            <span class="pill pill-purple">Next.js</span>
+            <span class="pill pill-blue">HTML5</span>
+            <span class="pill pill-purple">CSS3</span>
+            <span class="pill pill-blue">Tailwind</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card reveal-up" data-delay="200">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+            </div>
+            <h3>Backend</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="pill pill-blue">Node.js</span>
+            <span class="pill pill-purple">Express.js</span>
+            <span class="pill pill-blue">REST APIs</span>
+            <span class="pill pill-purple">JWT Auth</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card reveal-up" data-delay="300">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            </div>
+            <h3>Databases</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="pill pill-blue">MongoDB</span>
+            <span class="pill pill-purple">MySQL</span>
+            <span class="pill pill-blue">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card reveal-up" data-delay="100">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg>
+            </div>
+            <h3>Tools</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="pill pill-blue">Git</span>
+            <span class="pill pill-purple">GitHub</span>
+            <span class="pill pill-blue">Linux</span>
+            <span class="pill pill-purple">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card reveal-up" data-delay="200">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Core CS</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="pill pill-blue">DSA</span>
+            <span class="pill pill-purple">OS</span>
+            <span class="pill pill-blue">DBMS</span>
+            <span class="pill pill-purple">CN</span>
+            <span class="pill pill-blue">OOP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section class="section achievements" id="achievements">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>03 / Achievements</span>
+      </div>
+      <h2 class="section-title centered reveal-up">Milestones &amp; <span class="gradient-text">Recognition</span></h2>
+      <div class="achievements-grid">
+
+        <div class="achievement-card glass-card reveal-up" data-delay="0">
+          <div class="ach-glow"></div>
+          <div class="ach-icon ach-icon-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="ach-badge">Expert</div>
+          <h3 class="ach-title">Codeforces Expert</h3>
+          <p class="ach-desc">Achieved Expert rank with a peak rating of <strong>1900</strong> on Codeforces — top competitive programming platform globally.</p>
+          <div class="ach-rating-bar">
+            <div class="ach-rating-fill" data-w="76"></div>
+          </div>
+          <span class="ach-rating-label">Rating: 1900 / 2500</span>
+        </div>
+
+        <div class="achievement-card glass-card reveal-up" data-delay="100">
+          <div class="ach-glow ach-glow-purple"></div>
+          <div class="ach-icon ach-icon-purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </div>
+          <div class="ach-badge ach-badge-purple">500+</div>
+          <h3 class="ach-title">500+ Problems Solved</h3>
+          <p class="ach-desc">Solved over <strong>500 algorithmic problems</strong> across platforms like Codeforces, LeetCode, and CodeChef.</p>
+          <div class="ach-chips">
+            <span>Codeforces</span><span>LeetCode</span><span>CodeChef</span>
+          </div>
+        </div>
+
+        <div class="achievement-card glass-card reveal-up" data-delay="200">
+          <div class="ach-glow"></div>
+          <div class="ach-icon ach-icon-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="ach-badge">2024</div>
+          <h3 class="ach-title">CP Summer Camp</h3>
+          <p class="ach-desc">Selected for and completed the prestigious <strong>Competitive Programming Summer Camp 2024</strong>, an intensive training program.</p>
+          <div class="ach-chips">
+            <span>Competitive Programming</span><span>Algorithms</span>
+          </div>
+        </div>
+
+        <div class="achievement-card glass-card reveal-up" data-delay="300">
+          <div class="ach-glow ach-glow-purple"></div>
+          <div class="ach-icon ach-icon-purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div class="ach-badge ach-badge-purple">Intern</div>
+          <h3 class="ach-title">Oasis Infobyte</h3>
+          <p class="ach-desc">Successfully completed an internship at <strong>Oasis Infobyte</strong>, delivering real-world projects and gaining industry exposure.</p>
+          <div class="ach-chips">
+            <span>Web Development</span><span>Industry Experience</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>04 / Projects</span>
+      </div>
+      <h2 class="section-title centered reveal-up">Featured <span class="gradient-text">Work</span></h2>
+
+      <div class="projects-grid">
+
+        <!-- HotShotz -->
+        <div class="project-card glass-card reveal-up tilt-card" data-delay="0">
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-num">01</div>
+            <div class="project-links">
+              <a href="#" class="project-link" title="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" class="project-link" title="Live">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <div class="project-mockup hotShotz-mockup">
+              <div class="mockup-header">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mockup-body">
+                <div class="mock-row">
+                  <div class="mock-img"></div>
+                  <div class="mock-img"></div>
+                  <div class="mock-img"></div>
+                </div>
+                <div class="mock-vote-row">
+                  <div class="mock-vote-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="project-title">HotShotz 📸</h3>
+          <p class="project-desc">A college-based photo rating platform where students upload, vote, and discover weekly photography talent. Features a robust voting system and authentication.</p>
+          <div class="project-features">
+            <div class="feature-item"><span class="feature-dot"></span>Authentication & Authorization</div>
+            <div class="feature-item"><span class="feature-dot"></span>Weekly Upload System</div>
+            <div class="feature-item"><span class="feature-dot"></span>Real-time Voting</div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">JWT</span>
+          </div>
+        </div>
+
+        <!-- YojnaSetu -->
+        <div class="project-card glass-card reveal-up tilt-card" data-delay="150">
+          <div class="project-glow project-glow-purple"></div>
+          <div class="project-header">
+            <div class="project-num project-num-purple">02</div>
+            <div class="project-links">
+              <a href="#" class="project-link" title="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" class="project-link" title="Live">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <div class="project-mockup yojnaSetu-mockup">
+              <div class="mockup-header">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mockup-body">
+                <div class="mock-search"></div>
+                <div class="mock-card-row">
+                  <div class="mock-scheme-card"></div>
+                  <div class="mock-scheme-card"></div>
+                </div>
+                <div class="mock-lang-row">
+                  <div class="mock-lang-btn">EN</div>
+                  <div class="mock-lang-btn">हि</div>
+                  <div class="mock-lang-btn">বাং</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="project-title">YojnaSetu 🌐</h3>
+          <p class="project-desc">A government schemes discovery platform bridging citizens with relevant welfare programs. Features multilingual support and intelligent filtering for rural accessibility.</p>
+          <div class="project-features">
+            <div class="feature-item"><span class="feature-dot feature-dot-purple"></span>Multilingual Support</div>
+            <div class="feature-item"><span class="feature-dot feature-dot-purple"></span>Smart Filtering System</div>
+            <div class="feature-item"><span class="feature-dot feature-dot-purple"></span>Scheme Discovery Engine</div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag tech-tag-purple">React.js</span>
+            <span class="tech-tag tech-tag-purple">Node.js</span>
+            <span class="tech-tag tech-tag-purple">MongoDB</span>
+            <span class="tech-tag tech-tag-purple">i18n</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="section education" id="education">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>05 / Education</span>
+      </div>
+      <h2 class="section-title centered reveal-up">Academic <span class="gradient-text">Journey</span></h2>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-year">2022 – 2026</div>
+            <h3 class="timeline-inst">Narula Institute of Technology</h3>
+            <p class="timeline-degree">B.Tech in Computer Science &amp; Engineering</p>
+            <div class="timeline-meta">
+              <span class="cgpa-badge">CGPA: 8+</span>
+              <span class="timeline-loc">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                Kolkata, WB
+              </span>
+            </div>
+            <p class="timeline-desc">Studying core CS subjects including Data Structures, Algorithms, OS, DBMS, Computer Networks, and more. Active in competitive programming and project development.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item-right reveal-right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-year">Completed 2022</div>
+            <h3 class="timeline-inst">GRSS Vidya Mandir</h3>
+            <p class="timeline-degree">12th Standard — Science Stream</p>
+            <div class="timeline-meta">
+              <span class="timeline-loc">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                West Bengal
+              </span>
+            </div>
+            <p class="timeline-desc">Completed higher secondary education with a focus on Mathematics, Physics, and Computer Science — building the foundation for an engineering career.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-label reveal-up">
+        <span class="label-line"></span>
+        <span>06 / Contact</span>
+      </div>
+      <h2 class="section-title centered reveal-up">Let's <span class="gradient-text">Connect</span></h2>
+      <p class="contact-sub reveal-up">Have a project in mind or want to collaborate? I'm always open to interesting conversations.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <a href="mailto:amankumar40305@gmail.com" class="contact-item glass-card">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">amankumar40305@gmail.com</span>
+            </div>
+            <div class="contact-arrow">→</div>
+          </a>
+          <a href="tel:+917366861778" class="contact-item glass-card">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.62 10.15a19.79 19.79 0 01-3.07-8.63A2 2 0 012.54 2h3a2 2 0 012 1.72 12.8 12.8 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91-7366861778</span>
+            </div>
+            <div class="contact-arrow">→</div>
+          </a>
+          <div class="social-links">
+            <a href="#" class="social-btn glass-card magnetic" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="#" class="social-btn glass-card magnetic" title="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#" class="social-btn glass-card magnetic" title="Codeforces">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Codeforces</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal-right">
+          <form class="contact-form glass-card" id="contactForm">
+            <div class="form-group">
+              <input type="text" class="form-input" placeholder=" " id="formName" required />
+              <label class="form-label" for="formName">Your Name</label>
+              <div class="form-underline"></div>
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder=" " id="formEmail" required />
+              <label class="form-label" for="formEmail">Email Address</label>
+              <div class="form-underline"></div>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-input" placeholder=" " id="formSubject" />
+              <label class="form-label" for="formSubject">Subject</label>
+              <div class="form-underline"></div>
+            </div>
+            <div class="form-group">
+              <textarea class="form-input form-textarea" placeholder=" " id="formMessage" rows="4" required></textarea>
+              <label class="form-label" for="formMessage">Your Message</label>
+              <div class="form-underline"></div>
+            </div>
+            <button type="submit" class="btn-primary btn-full magnetic">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <div class="form-success" id="formSuccess">
+              ✅ Message sent! I'll get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">Designed &amp; Built by <strong>Aman Kumar</strong> · Kolkata, India</p>
+      <p class="footer-text footer-copy">© 2025 All rights reserved.</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
