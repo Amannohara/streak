@@ -2,222 +2,278 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>YojanaHub — Government Schemes & Internship Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotShotz — Weekly Creative Battles</title>
+  <meta name="description" content="HotShotz is a weekly creative competition platform for college students. Upload, compete, and win." />
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-  <!-- ==================== NAVBAR ==================== -->
-  <nav class="nav-container">
-    <a class="nav-logo" href="#">
-      <img src="logo.jpg" class="logo-img">
-      <span class="logo-text">YojanaSetu</span>
-    </a>
-    <div class="nav-links">
-        <a href="#schemes.json" data-i18n="nav_schemes">Schemes</a>
-        <a href="#about" data-i18n="nav_about">About</a>
-        <button class="lang-toggle" id="langToggle" title="Switch Language">
-          <i class="fa-solid fa-language"></i>
-          <span id="langLabel">हिंदी</span>
-        </button>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
+  <!-- ░░ PAGE LOADER ░░ -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <span class="loader-text">HotShotz</span>
+  </div>
 
-  <!-- ==================== HERO ==================== -->
-  <header class="hero" id="home">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
+  <!-- ░░ NAVIGATION ░░ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+    <img src="logo-full.png" alt="HotShotz Logo" class="logo-full"></a>
+    <img src="logo-icon.png" alt="HotShotz Icon" class="logo-icon">
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#submissions" class="nav-link">Submissions</a></li>
+        <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+        <li><a href="#submit-section" class="nav-link">Submit</a></li>
+      </ul>
+      <!-- Auth zone -->
+      <div class="nav-auth" id="nav-auth">
+        <!-- Guest state -->
+        <div class="nav-guest" id="nav-guest">
+          <a href="#auth-login" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="#auth-register" class="btn btn-glow btn-sm">Join Free</a>
+        </div>
+      </div>
+      <button class="btn btn-glow" id="nav-submit-btn">Drop Your Shot</button>
     </div>
+  </nav>
+
+  <!-- ░░ HERO SECTION ░░ -->
+  <section class="hero" id="hero" aria-label="Hero">
+    <!-- Animated background blobs -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
     <div class="hero-content">
-      <div class="hero-badge" data-i18n="hero_badge">🇮🇳 India's Largest Scheme Directory</div>
-      <h1 class="hero-title" data-i18n="hero_title">Find the Right Government<br><span class="gradient-text">Scheme for You</span></h1>
-      <p class="hero-subtitle" data-i18n="hero_subtitle">Discover scholarships, internships, PM yojanas &amp; state schemes — explained simply, in one place.</p>
-
-      <!-- Search Bar -->
-      <div class="search-wrapper">
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search schemes, yojanas, internships…"/>
-          <button class="search-btn" id="searchBtn" data-i18n="search_btn">Search</button>
-        </div>
+      <div class="hero-badge" data-animate="fade-up">
+        <span class="badge-dot"></span>
+        Week <span id="current-week-badge">—</span> is live
       </div>
 
-      <!-- Category Pills -->
-      <div class="category-pills">
-        <button class="pill active" data-category="all" data-i18n="cat_all">All</button>
-        <button class="pill" data-category="scholarship" data-i18n="cat_scholarship">
-          <i class="fa-solid fa-graduation-cap"></i> Scholarships
+      <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+        Show your work.<br />
+        <span class="gradient-text">Win the week.</span>
+      </h1>
+
+      <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+        HotShotz is the weekly arena where college creatives battle it out —<br />
+        poetry, photography, stories, art. The crowd decides the winner.
+      </p>
+
+      <div class="hero-actions" data-animate="fade-up" data-delay="300">
+        <button class="btn btn-glow btn-lg" id="hero-submit-btn">
+          <span>Submit Your Shot</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
-        <button class="pill" data-category="internship" data-i18n="cat_internship">
-          <i class="fa-solid fa-briefcase"></i> Internships
-        </button>
-        <button class="pill" data-category="pm-scheme" data-i18n="cat_pm">
-          <i class="fa-solid fa-flag"></i> PM Schemes
-        </button>
-        <button class="pill" data-category="state-scheme" data-i18n="cat_state">
-          <i class="fa-solid fa-map-location-dot"></i> State Schemes
-        </button>
+        <a href="#submissions" class="btn btn-ghost btn-lg">Browse Submissions</a>
+      </div>
+
+      <div class="hero-stats" data-animate="fade-up" data-delay="400">
+        <div class="stat">
+          <span class="stat-value" id="stat-submissions">—</span>
+          <span class="stat-label">This Week</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value" id="stat-votes">—</span>
+          <span class="stat-label">Votes Cast</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">6</span>
+          <span class="stat-label">Categories</span>
+        </div>
       </div>
     </div>
 
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-      <div class="stat"><span class="stat-num">50+</span><span class="stat-label" data-i18n="stat_schemes">Schemes Listed</span></div>
-      <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">28</span><span class="stat-label" data-i18n="stat_states">States Covered</span></div>
-      <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">1M+</span><span class="stat-label" data-i18n="stat_beneficiaries">Beneficiaries</span></div>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="main" id="schemes">
-    <div class="main-container">
-
-      <!-- Sidebar Filters -->
-      <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-          <h3 data-i18n="filter_title"><i class="fa-solid fa-sliders"></i> Filters</h3>
-          <button class="clear-filters" id="clearFilters" data-i18n="clear_filters">Clear All</button>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label" data-i18n="filter_state">State</label>
-          <select id="stateFilter" class="filter-select">
-            <option value="all" data-i18n="opt_all_states">All States</option>
-            <option value="central">Central (All India)</option>
-            <option value="maharashtra">Maharashtra</option>
-            <option value="uttar-pradesh">Uttar Pradesh</option>
-            <option value="karnataka">Karnataka</option>
-            <option value="west-bengal">West Bengal</option>
-            <option value="rajasthan">Rajasthan</option>
-            <option value="tamil-nadu">Tamil Nadu</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label" data-i18n="filter_eligibility">Eligibility</label>
-          <select id="eligibilityFilter" class="filter-select">
-            <option value="all" data-i18n="opt_all_elig">All</option>
-            <option value="student">Student</option>
-            <option value="graduate">Graduate</option>
-            <option value="farmer">Farmer</option>
-            <option value="women">Women</option>
-            <option value="entrepreneur">Entrepreneur</option>
-            <option value="youth">Youth (18–35)</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label" data-i18n="filter_category">Category</label>
-          <select id="categoryFilter" class="filter-select">
-            <option value="all" data-i18n="opt_all_cat">All Categories</option>
-            <option value="scholarship" data-i18n="cat_scholarship">Scholarship</option>
-            <option value="internship" data-i18n="cat_internship">Internship</option>
-            <option value="pm-scheme" data-i18n="cat_pm">PM Scheme</option>
-            <option value="state-scheme" data-i18n="cat_state">State Scheme</option>
-          </select>
-        </div>
-
-        <!-- Mobile close -->
-        <button class="filter-close-btn" id="filterCloseBtn"><i class="fa-solid fa-xmark"></i> Close</button>
-      </aside>
-
-      <!-- Results Section -->
-      <section class="results-section">
-        <div class="results-header">
-          <div class="results-meta">
-            <span id="resultCount" class="result-count">8 schemes found</span>
-            <button class="filter-toggle-btn" id="filterToggleBtn">
-              <i class="fa-solid fa-sliders"></i> <span data-i18n="show_filters">Filters</span>
-            </button>
-          </div>
-          <div class="sort-wrap">
-            <select id="sortSelect" class="sort-select">
-              <option value="default">Sort: Default</option>
-              <option value="az">A → Z</option>
-              <option value="za">Z → A</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Loading Skeleton -->
-        <div class="skeleton-grid" id="skeletonGrid">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-
-        <!-- Cards Grid -->
-        <div class="cards-grid" id="cardsGrid"></div>
-
-        <!-- Empty State -->
-        <div class="empty-state" id="emptyState" style="display:none;">
-          <i class="fa-solid fa-binoculars"></i>
-          <p data-i18n="no_results">No schemes found. Try adjusting filters.</p>
-          <button class="btn-outline" id="resetBtn" data-i18n="reset_btn">Reset Search</button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ==================== ABOUT SECTION ==================== -->
-  <section class="about-section" id="about">
-    <div class="about-inner">
-      <h2 data-i18n="about_title">Why <span class="gradient-text">YojanaHub</span>?</h2>
-      <div class="about-cards">
-        <div class="about-card">
-          <div class="about-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h4 data-i18n="about_fast">Instant Access</h4>
-          <p data-i18n="about_fast_desc">All schemes in one place — no government portal maze.</p>
-        </div>
-        <div class="about-card">
-          <div class="about-icon"><i class="fa-solid fa-language"></i></div>
-          <h4 data-i18n="about_lang">Bilingual</h4>
-          <p data-i18n="about_lang_desc">Switch between English and Hindi with one click.</p>
-        </div>
-        <div class="about-card">
-          <div class="about-icon"><i class="fa-solid fa-filter"></i></div>
-          <h4 data-i18n="about_filter">Smart Filters</h4>
-          <p data-i18n="about_filter_desc">Find exactly what's relevant to you — by state, eligibility, and category.</p>
-        </div>
+    <!-- Floating decorative cards -->
+    <div class="hero-deco" aria-hidden="true">
+      <div class="deco-card deco-card-1">
+        <div class="deco-tag">🖼️ Photography</div>
+        <div class="deco-votes">🔥 142 votes</div>
+      </div>
+      <div class="deco-card deco-card-2">
+        <div class="deco-tag">✍️ Poetry</div>
+        <div class="deco-votes">🔥 98 votes</div>
+      </div>
+      <div class="deco-card deco-card-3">
+        <div class="deco-tag">🎨 Art</div>
+        <div class="deco-votes">🔥 77 votes</div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <span class="footer-logo">Yojana<span class="accent">Hub</span></span>
-      <p class="footer-note" data-i18n="footer_note">Built for every Indian. Data sourced from official government portals.</p>
-      <p class="footer-copy">© 2025 YojanaHub. All rights reserved to Noharaaa.</p>
+  <!-- ░░ LEADERBOARD ░░ -->
+  <section class="section" id="leaderboard" aria-label="This Week's Leaderboard">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">This Week</div>
+        <h2 class="section-title">Leaderboard 🏆</h2>
+        <p class="section-desc">The hottest submissions of the week, ranked by votes</p>
+      </div>
+      <div class="leaderboard-grid" id="leaderboard-grid">
+        <!-- Populated by JS -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SUBMISSIONS FEED ░░ -->
+  <section class="section" id="submissions" aria-label="All Submissions">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Explore</div>
+        <h2 class="section-title">All Shots</h2>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" role="group" aria-label="Filter submissions">
+        <div class="filter-chips" id="category-filters">
+          <button class="chip chip-active" data-category="">All</button>
+          <button class="chip" data-category="poetry">✍️ Poetry</button>
+          <button class="chip" data-category="photography">🖼️ Photography</button>
+          <button class="chip" data-category="story">📖 Story</button>
+          <button class="chip" data-category="art">🎨 Art</button>
+          <button class="chip" data-category="music">🎵 Music</button>
+          <button class="chip" data-category="other">✨ Other</button>
+        </div>
+        <div class="filter-sort">
+          <select class="sort-select" id="sort-select" aria-label="Sort submissions">
+            <option value="votes">Most Voted</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="cards-grid" id="submissions-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">🎭</div>
+        <h3>No submissions yet</h3>
+        <p>Be the first to drop your shot this week!</p>
+        <button class="btn btn-glow" id="empty-submit-btn">Submit Now</button>
+      </div>
+
+      <!-- Load more -->
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button class="btn btn-ghost" id="load-more-btn">Load More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SUBMIT SECTION ░░ -->
+  <section class="section section-submit" id="submit-section" aria-label="Submit your work">
+    <div class="container container-narrow">
+      <div class="submit-card">
+        <div class="submit-card-glow" aria-hidden="true"></div>
+
+        <div class="section-header">
+          <div class="section-tag">Your Turn</div>
+          <h2 class="section-title">Drop Your Shot 🔥</h2>
+          <p class="section-desc">Share your creativity with the world. Every submission competes for this week's crown.</p>
+        </div>
+
+        <form id="submit-form" class="submit-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-author" class="form-label">Your Name *</label>
+              <input type="text" id="f-author" name="authorName" class="form-input" placeholder="e.g. Anika Sharma" required maxlength="50" />
+            </div>
+            <div class="form-group">
+              <label for="f-college" class="form-label">College</label>
+              <input type="text" id="f-college" name="authorCollege" class="form-input" placeholder="e.g. IIT Bombay" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-title" class="form-label">Title *</label>
+            <input type="text" id="f-title" name="title" class="form-input" placeholder="Give your work a title..." required maxlength="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-category" class="form-label">Category *</label>
+            <select id="f-category" name="category" class="form-input" required>
+              <option value="" disabled selected>Pick a category…</option>
+              <option value="poetry">✍️ Poetry</option>
+              <option value="photography">🖼️ Photography</option>
+              <option value="story">📖 Story</option>
+              <option value="art">🎨 Art</option>
+              <option value="music">🎵 Music</option>
+              <option value="other">✨ Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-content" class="form-label">Your Work *</label>
+            <textarea id="f-content" name="content" class="form-input form-textarea" placeholder="Paste your poem, story, description, or lyrics here..." required maxlength="5000" rows="8"></textarea>
+            <div class="char-counter"><span id="char-count">0</span>/5000</div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-image" class="form-label">Image URL <span class="label-optional">(optional — for art/photography)</span></label>
+            <input type="url" id="f-image" name="imageUrl" class="form-input" placeholder="https://..." />
+          </div>
+
+          <!-- Alert box -->
+          <div class="form-alert hidden" id="form-alert" role="alert"></div>
+
+          <button type="submit" class="btn btn-glow btn-full btn-lg" id="submit-btn">
+            <span id="submit-btn-text">Submit My Shot</span>
+            <span class="btn-spinner hidden" id="submit-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-flame">🔥</span>
+          <span class="logo-text">HotShotz</span>
+          <p class="footer-tagline">Weekly creative battles for college students.</p>
+        </div>
+        <div class="footer-meta">
+          <span>Built with ❤️ for creators everywhere</span>
+          <span class="footer-dot">·</span>
+          <span id="footer-week">Week —</span>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL ==================== -->
-  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- ░░ SUBMISSION DETAIL MODAL ░░ -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-label="Submission detail">
     <div class="modal" id="modal">
-      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <div class="modal-body" id="modalBody"></div>
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated by JS -->
+      </div>
     </div>
   </div>
 
-  <!-- Sidebar overlay for mobile -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <!-- ░░ TOAST NOTIFICATION ░░ -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
