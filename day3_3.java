@@ -1,29 +1,20 @@
-// Common elements of two arrays.
+// first non repeating character
 
 import java.util.*;
-
 public class day3_3 {
-    public static void main(String[] args) {
+    public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        Set<Integer> values = new HashSet<>();
-        for (int i = 0; i < n; i++) {
-            values.add(sc.nextInt());
-        }
-
-        int m = sc.nextInt();
-        boolean found = false;
-        for (int i = 0; i < m; i++) {
-            int num = sc.nextInt();
-            if (values.remove(num)) {
-                System.out.println(num);
-                found = true;
-            }
-        }
-
-        if (!found) {
-            System.out.println("no common element");
-        }
-        sc.close();
+String str = sc.nextLine();
+int[] freq = new int[256];
+for(int i = 0; i<str.length(); i++){
+    freq[str.charAt(i)]++;
+}
+for(int i = 0; i<str.length(); i++){
+    if(freq[str.charAt(i)] ==1){
+        System.out.println(str.charAt(i));
+        return;
+    }
+}
+System.out.println("no unique character");
     }
 }
