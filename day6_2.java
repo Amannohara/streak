@@ -1,22 +1,19 @@
-// MINIMUM ELEMENT = SAME LINEAR TRAVERSAL ; 
+// AVERAGE OF DIGITS 
 
 import java.util.*;
 public class day6_2 {
-public static void main(String[] args){
-Scanner sc = new Scanner(System.in);
-int n = sc.nextInt();
-int[] arr = new int[n];
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+     int num = sc.nextInt();
 
-for(int i =0; i<n; i++){
-    arr[i] = sc.nextInt();
-}
-int min = arr[0];
-
-for(int i = 0; i<n; i++){
-    if(arr[i] < min){
-        min =arr[i];
+     int sum = 0;
+     int count = 0;
+    while(num > 0){
+        sum += num % 10;
+        count ++;
+    num /= 10;
     }
-}
-System.out.println(min);
-}
+    double average = (double) sum/ count;
+    System.out.printf("%.2f", average);
+    }
 }

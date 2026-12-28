@@ -1,22 +1,21 @@
-// MAXIMUM ELEMENT .. LINEAR TRAVERSAL 
+// CHECK IF ARRAY IS SORTED
 
 import java.util.*;
-public class day6_1{
-public static void main(String[] args){
-    Scanner sc= new Scanner(System.in);
+public class day6_1 {
+   public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
     int n = sc.nextInt();
-    int [] arr = new int[n];
-for(int i=0; i<n; i++){
+    int[] arr = new int[n];
+for(int i = 0; i<n; i++){
     arr[i] = sc.nextInt();
 }
-int max = arr[0];
-
-for(int i = 0; i<n; i++){
-    if( arr[i] > max){
-        max = arr[i];
-
+boolean sorted = true;
+for(int i = 0; i<n-1; i++){
+    if(arr[i] > arr[i+1]){
+        sorted = false;
+        break;
     }
 }
-System.out.println(max);
-}
+System.out.println(sorted ? " YES" : "NO");
+   } 
 }
